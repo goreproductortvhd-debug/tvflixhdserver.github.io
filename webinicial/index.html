@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPTVFLIXHD | Streaming Sin Límites</title>
+  <style>
+    :root {
+      --bg-dark: #07090f;
+      --bg-card: #111625;
+      --bg-card-hover: #182036;
+      --primary: #00e5ff;
+      --secondary: #7c4dff;
+      --accent: #ff2a85;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe57;
+      --text-main: #f4f7fb;
+      --text-muted: #9aa5b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(124, 77, 255, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.12), transparent 40%);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(7, 9, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo-badge {
+      font-size: 0.7rem;
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--primary);
+      -webkit-text-fill-color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(124, 77, 255, 0.18);
+      border: 1px solid rgba(124, 77, 255, 0.4);
+      color: #c5b3ff;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), #5390ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2.2rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.7rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #050811;
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--primary);
+    }
+
+    /* Features */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+    }
+
+    .plan-card.popular {
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 40px rgba(0, 229, 255, 0.15);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #050811;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .plan-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .plan-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .plan-price .currency {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .plan-price .amount {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .plan-price .period {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+      color: #dce3f0;
+    }
+
+    .check {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .plan-btn {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .plan-btn:hover {
+      background: var(--primary);
+      color: #050811;
+    }
+
+    .plan-card.popular .plan-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #050811;
+    }
+
+    .plan-card.popular .plan-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Compatibility bar */
+    .devices-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .devices-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .device-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: #d6deeb;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2.5rem 1.5rem 5.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float-wrapper {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+
+    .wa-float-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--whatsapp);
+      color: #06210f;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.42);
+      transition: transform 0.2s ease, background 0.2s ease;
+      animation: pulse-wa 2.4s infinite;
+    }
+
+    .wa-float-btn:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-3px);
+    }
+
+    .wa-icon {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-wa {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* Fallback Modal for WhatsApp */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 1100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #13192b;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 1.8rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .copy-field {
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+
+    .mini-btn {
+      background: var(--primary);
+      color: #050811;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .fallback-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .fallback-links a {
+      display: block;
+      text-align: center;
+      padding: 0.75rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .link-api {
+      background: var(--whatsapp);
+      color: #05200e;
+    }
+
+    .link-web {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 1rem;
+      }
+      .wa-float-btn span {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        IPTVFLIXHD <span class="logo-badge">4K / FHD</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#planes">Planes USD</a></li>
+          <li><a href="#dispositivos">Compatibilidad</a></li>
+          <li><a href="#" onclick="openWhatsApp('Hola IPTVFLIXHD, me gustaría solicitar una DEMO gratuita y más información.'); return false;">Demo Gratis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-tag">Estabilidad Garantizada • Activación Inmediata</div>
+    <h1>Todo el entretenimiento mundial en <span>IPTVFLIXHD</span></h1>
+    <p>
+      Disfruta de miles de canales en vivo, deportes exclusivos, estrenos de cine y series bajo demanda en calidad HD, Full HD y 4K sin cortes ni contratos forzosos.
+    </p>
+    <div class="hero-actions">
+      <a href="#planes" class="btn btn-primary">Ver Planes en Dólares</a>
+      <button type="button" class="btn btn-outline" onclick="openWhatsApp('Hola IPTVFLIXHD, quiero solicitar mi DEMO de prueba y recibir información del servicio.')">
+        Solicitar Demo por WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="beneficios" class="section">
+    <div class="section-title">
+      <h2>¿Por qué elegir IPTVFLIXHD?</h2>
+      <p>Servidores optimizados para ofrecer fluidez incluso en conexiones moderadas.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">TV</div>
+        <h3>+10,000 Canales en Vivo</h3>
+        <p>Programación latina, internacional, entretenimiento, noticias, infantiles y eventos PPV en tiempo real.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">VOD</div>
+        <h3>Películas y Series VOD</h3>
+        <p>Catálogo actualizado semanalmente con los últimos estrenos de plataformas populares en un solo lugar.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">HD</div>
+        <h3>Calidad SD, HD y FHD</h3>
+        <p>Opciones de resolución adaptables a la velocidad de tu internet para evitar congelamientos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">24/7</div>
+        <h3>Soporte Directo</h3>
+        <p>Asistencia personalizada por WhatsApp para configurar tu aplicación M3U o Smarters en minutos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="planes" class="section">
+    <div class="section-title">
+      <h2>Planes Sugeridos en Dólares (USD)</h2>
+      <p>Elige el plan que mejor se adapte a ti. Todos incluyen acceso completo a canales y VOD.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Plan 1 -->
+      <div class="plan-card">
+        <div class="plan-name">Plan Básico 1 Mes</div>
+        <div class="plan-desc">Ideal para probar toda nuestra programación sin compromiso.</div>
+        <div class="plan-price">
+          <span class="currency">$</span>
+          <span class="amount">8</span>
+          <span class="period">USD / mes</span>
+        </div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> 1 Conexión simultánea</li>
+          <li><span class="check">✓</span> +10,000 Canales en vivo</li>
+          <li><span class="check">✓</span> Películas y Series VOD</li>
+          <li><span class="check">✓</span> Formato M3U y Xtream / Smarters</li>
+          <li><span class="check">✓</span> Soporte técnico por WhatsApp</li>
+        </ul>
+        <button type="button" class="plan-btn" onclick="openWhatsApp('Hola IPTVFLIXHD, me interesa contratar el Plan Básico 1 Mes ($8 USD).')">
+          Contratar Plan $8 USD
+        </button>
+      </div>
+
+      <!-- Plan 2 (Popular) -->
+      <div class="plan-card popular">
+        <div class="popular-badge">Más Elegido</div>
+        <div class="plan-name">Plan Dúo / 3 Meses</div>
+        <div class="plan-desc">Mayor ahorro y estabilidad continua para tu hogar.</div>
+        <div class="plan-price">
+          <span class="currency">$</span>
+          <span class="amount">20</span>
+          <span class="period">USD / 3 meses</span>
+        </div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Hasta 2 Conexiones simultáneas</li>
+          <li><span class="check">✓</span> +10,000 Canales en vivo + Deportes</li>
+          <li><span class="check">✓</span> Catálogo VOD actualizado</li>
+          <li><span class="check">✓</span> Compatible con Smart TV, TV Box y Móvil</li>
+          <li><span class="check">✓</span> Soporte prioritario 24/7</li>
+        </ul>
+        <button type="button" class="plan-btn" onclick="openWhatsApp('Hola IPTVFLIXHD, me interesa contratar el Plan 3 Meses ($20 USD).')">
+          Contratar Plan $20 USD
+        </button>
+      </div>
+
+      <!-- Plan 3 -->
+      <div class="plan-card">
+        <div class="plan-name">Plan Familiar 6 Meses</div>
+        <div class="plan-desc">Disfruta medio año completo al mejor precio por mes.</div>
+        <div class="plan-price">
+          <span class="currency">$</span>
+          <span class="amount">35</span>
+          <span class="period">USD / 6 meses</span>
+        </div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Hasta 3 Conexiones simultáneas</li>
+          <li><span class="check">✓</span> Acceso total Canales + VOD + PPV</li>
+          <li><span class="check">✓</span> Guía de programación (EPG) incluida</li>
+          <li><span class="check">✓</span> Listas M3U y acceso Smarters Pro</li>
+          <li><span class="check">✓</span> Activación inmediata garantizada</li>
+        </ul>
+        <button type="button" class="plan-btn" onclick="openWhatsApp('Hola IPTVFLIXHD, me interesa contratar el Plan Familiar 6 Meses ($35 USD).')">
+          Contratar Plan $35 USD
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devices Section -->
+  <section id="dispositivos" class="section">
+    <div class="devices-box">
+      <h2>Compatible con tus dispositivos favoritos</h2>
+      <p style="color: var(--text-muted); margin-top: 0.4rem;">
+        Funciona con IPTV Smarters Pro, XCIPTV, TiviMate, Televizo, VLC y reproductores M3U.
+      </p>
+      <div class="devices-tags">
+        <span class="device-pill">Smart TV (Samsung / LG)</span>
+        <span class="device-pill">Android TV / TV Box</span>
+        <span class="device-pill">Amazon Fire TV Stick</span>
+        <span class="device-pill">Celulares Android e iOS</span>
+        <span class="device-pill">Windows / Mac PC</span>
+        <span class="device-pill">Roku (vía app compatible)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>IPTVFLIXHD</strong> — Entretenimiento Digital sin Fronteras.</p>
+    <p style="margin-top: 0.4rem;">
+      Atención directa y Demos WhatsApp: <strong>+52 1 334 184 7126</strong>
+      | <a href="#" style="color: var(--primary);" onclick="openFallbackModal('Hola IPTVFLIXHD, solicito una demo e información.'); return false;">¿Problemas con el botón de WhatsApp? Haz clic aquí</a>
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <div class="wa-float-wrapper">
+    <button type="button" class="wa-float-btn" onclick="openWhatsApp('Hola IPTVFLIXHD, deseo solicitar una DEMO y recibir información de sus planes IPTV.')">
+      <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.97 1.01 1.06-3.87-.27-.42A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.57-.95-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.79.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+      </svg>
+      <span>Demos e Info WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Fallback Modal if WhatsApp doesn't open automatically -->
+  <div id="waFallbackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeFallbackModal()" aria-label="Cerrar">&times;</button>
+      <h3 id="modalTitle">Contacto Directo WhatsApp</h3>
+      <p>Si tu navegador o dispositivo bloqueó la apertura automática de WhatsApp, usa cualquiera de estas opciones:</p>
+
+      <div class="copy-field">
+        <span id="waPhoneText">+52 1 334 184 7126</span>
+        <button type="button" class="mini-btn" onclick="copyText('5213341847126', this)">Copiar Número</button>
+      </div>
+
+      <div class="copy-field">
+        <span id="waMsgText">Hola IPTVFLIXHD, quiero solicitar una DEMO.</span>
+        <button type="button" class="mini-btn" onclick="copyText(document.getElementById('waMsgText').innerText, this)">Copiar Mensaje</button>
+      </div>
+
+      <div class="fallback-links">
+        <a id="directWaMe" href="https://wa.me/5213341847126" target="_blank" rel="noopener noreferrer" class="link-api">
+          Abrir enlace directo (wa.me)
+        </a>
+        <a id="directWaApi" href="https://api.whatsapp.com/send?phone=5213341847126" target="_blank" rel="noopener noreferrer" class="link-web">
+          Abrir vía WhatsApp Web / API
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = "5213341847126";
+
+    function buildLinks(message) {
+      const encoded = encodeURIComponent(message);
+      return {
+        waMe: `https://wa.me/${WA_NUMBER}?text=${encoded}`,
+        apiWa: `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encoded}`
+      };
+    }
+
+    function openWhatsApp(customMessage) {
+      const msg = customMessage || "Hola IPTVFLIXHD, deseo solicitar una DEMO y recibir información.";
+      const links = buildLinks(msg);
+
+      // Update fallback modal links & text simultaneously
+      document.getElementById("waMsgText").innerText = msg;
+      document.getElementById("directWaMe").href = links.waMe;
+      document.getElementById("directWaApi").href = links.apiWa;
+
+      // Attempt to open WhatsApp in a new tab/app
+      const win = window.open(links.waMe, "_blank", "noopener,noreferrer");
+
+      // Show helpful fallback modal if popup was blocked or user is on desktop without app
+      setTimeout(() => {
+        if (!win || win.closed || typeof win.closed === "undefined") {
+          openFallbackModal(msg);
+        }
+      }, 600);
+    }
+
+    function openFallbackModal(customMessage) {
+      if (customMessage) {
+        const links = buildLinks(customMessage);
+        document.getElementById("waMsgText").innerText = customMessage;
+        document.getElementById("directWaMe").href = links.waMe;
+        document.getElementById("directWaApi").href = links.apiWa;
+      }
+      document.getElementById("waFallbackModal").classList.add("active");
+    }
+
+    function closeFallbackModal() {
+      document.getElementById("waFallbackModal").classList.remove("active");
+    }
+
+    function copyText(text, btnElement) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const original = btnElement.innerText;
+          btnElement.innerText = "¡Copiado!";
+          setTimeout(() => { btnElement.innerText = original; }, 1800);
+        });
+      } else {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        const original = btnElement.innerText;
+        btnElement.innerText = "¡Copiado!";
+        setTimeout(() => { btnElement.innerText = original; }, 1800);
+      }
+    }
+
+    // Close modal when clicking outside box
+    document.getElementById("waFallbackModal").addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeFallbackModal();
+      }
+    });
+  </script>
+</body>
+</html>
